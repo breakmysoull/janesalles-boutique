@@ -12,10 +12,17 @@ export interface Product {
   bestseller: boolean;
   new: boolean;
   stock: number;
+  inStock?: boolean; // Compatibilidade com código existente
   fabric?: string;
   measurements?: string;
   care?: string;
   slug: string;
+  sku?: string;
+  isActive?: boolean;
+  tags?: string[];
+  weight?: number; // Para cálculo de frete
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface ProductCategory {
@@ -24,16 +31,22 @@ export interface ProductCategory {
   slug: string;
 }
 
+export type ProductCategoryType = "vestidos" | "blusas" | "saias" | "conjuntos" | "acessorios";
+
 export interface Size {
   size: string;
   available: boolean;
 }
+
+export type SizeType = "PP" | "P" | "M" | "G" | "GG" | "XGG" | "44" | "46" | "48" | "50" | "52" | "54" | "56" | "58" | "60";
 
 export interface Color {
   name: string;
   hex: string;
   available: boolean;
 }
+
+export type ColorType = "Branco" | "Preto" | "Azul" | "Rosa" | "Vermelho" | "Verde" | "Amarelo" | "Roxo" | "Cinza" | "Marrom";
 
 export interface CartItem {
   product: Product;
@@ -47,6 +60,7 @@ export interface User {
   name: string;
   email: string;
   phone?: string;
+  role?: 'admin' | 'customer';
   addresses: Address[];
   orders: Order[];
 }

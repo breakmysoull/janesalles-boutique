@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { ShoppingBag, Heart } from 'lucide-react';
 import { Product } from '@/types/product';
 import { cn } from '@/lib/utils';
+import { useWishlist } from '@/hooks/use-wishlist';
+import { useScrollToTop } from '@/hooks/use-scroll-to-top';
+import { toast } from 'sonner';
 
 interface ProductCardProps {
   product: Product;
@@ -11,9 +14,31 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, className }: ProductCardProps) {
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  const scrollToTop = useScrollToTop();
+  const isWishlisted = isInWishlist(product.id);
+  
   const discount = product.originalPrice 
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) 
     : 0;
+
+  const handleWishlistToggle = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    try {
+      if (isWishlisted) {
+        await removeFromWishlist(product.id);
+        toast.success('Produto removido da lista de desejos');
+      } else {
+        await addToWishlist(product.id);
+        toast.success('Produto adicionado à lista de desejos');
+      }
+    } catch (error) {
+      console.error('Erro ao atualizar wishlist:', error);
+      toast.error('Erro ao atualizar lista de desejos');
+    }
+  };
 
   return (
     <div className={cn("group relative bg-card rounded-lg overflow-hidden shadow-card hover:shadow-lg transition-all duration-300", className)}>
@@ -34,23 +59,45 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <Button
         variant="ghost"
         size="icon"
-        className="absolute top-2 right-2 z-10 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity"
+        className={cn(
+          "absolute top-2 right-2 z-10 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200",
+          isWishlisted && "opacity-100"
+        )}
+        onClick={handleWishlistToggle}
       >
-        <Heart className="h-4 w-4" />
+        <Heart 
+          className={cn(
+            "h-4 w-4 transition-colors",
+            isWishlisted ? "fill-red-500 text-red-500" : "text-muted-foreground hover:text-red-500"
+          )} 
+        />
       </Button>
 
       {/* Product Image */}
-      <Link to={`/produto/${product.slug}`} className="block aspect-[3/4] overflow-hidden">
+      <Link 
+        to={`/produto/${product.slug}`} 
+        className="block aspect-[3/4] overflow-hidden"
+        onClick={scrollToTop}
+        onMouseEnter={() => {
+          // Pré-carregar chunk de ProductDetail ao passar o mouse
+          import('@/pages/ProductDetail');
+        }}
+      >
         <img
           src={product.images[0]}
           alt={product.name}
+          width={800}
+          height={1067}
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
       </Link>
 
       {/* Product Info */}
       <div className="p-4">
-        <Link to={`/produto/${product.slug}`}>
+        <Link to={`/produto/${product.slug}`} onClick={scrollToTop}>
           <h3 className="font-semibold text-sm mb-1 line-clamp-2 hover:text-primary transition-colors">
             {product.name}
           </h3>
@@ -102,7 +149,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           className="w-full bg-gradient-primary hover:opacity-90"
           asChild
         >
-          <Link to={`/produto/${product.slug}`}>
+          <Link to={`/produto/${product.slug}`} onClick={scrollToTop} onMouseEnter={() => import('@/pages/ProductDetail')}>
             <ShoppingBag className="h-4 w-4 mr-2" />
             Comprar
           </Link>

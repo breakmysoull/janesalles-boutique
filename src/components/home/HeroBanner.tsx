@@ -21,7 +21,7 @@ export function HeroBanner() {
             </div>
             
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
-              Moda <span className="text-primary">Gospel</span> em
+              Moda <span className="text-primary">UauFashion</span> em
               <br />
               Tamanhos <span className="bg-gradient-primary bg-clip-text text-transparent">Especiais</span>
             </h1>
@@ -61,14 +61,19 @@ export function HeroBanner() {
 
           {/* Hero Image */}
           <div className="relative hidden lg:block">
-            <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src="/api/placeholder/600/500"
-                alt="Moda Gospel Plus Size"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent" />
-            </div>
+          <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+            <img
+              src="/priscilla-du-preez-JGyRJlk3idE-unsplash.jpg"
+              alt="Moda Gospel Plus Size"
+              width={1200}
+              height={800}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent" />
+          </div>
             
             {/* Floating Card */}
             <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-lg shadow-xl animate-scale-in">

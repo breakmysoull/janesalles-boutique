@@ -4,11 +4,19 @@ import { Button } from '@/components/ui/button';
 import { getFeaturedProducts, getBestSellerProducts, getNewProducts } from '@/data/products';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Truck, Shield, CreditCard, Heart } from 'lucide-react';
+import { useDocumentMeta } from '@/hooks/use-document-meta';
 
 const Index = () => {
   const featuredProducts = getFeaturedProducts();
   const bestSellers = getBestSellerProducts();
   const newProducts = getNewProducts();
+
+  useDocumentMeta({
+    title: 'UauFashion - Moda Evangélica em Tamanhos Especiais',
+    description: 'Descubra novidades, destaques e os mais vendidos em moda gospel plus size. Elegância e conforto do 44 ao 60+.',
+    image: '/priscilla-du-preez-JGyRJlk3idE-unsplash.jpg',
+    url: '/',
+  });
 
   return (
     <div className="min-h-screen">
@@ -52,7 +60,7 @@ const Index = () => {
               <p className="text-muted-foreground">Selecionados especialmente para você</p>
             </div>
             <Button variant="outline" asChild>
-              <Link to="/catalogo">
+              <Link to="/catalogo" onMouseEnter={() => import('@/pages/Catalogo')}>
                 Ver Todos
                 <ChevronRight className="ml-2 h-4 w-4" />
               </Link>
@@ -76,8 +84,11 @@ const Index = () => {
               className="relative group overflow-hidden rounded-lg aspect-[16/9] lg:aspect-square"
             >
               <img
-                src="/api/placeholder/400/400"
+                src="/laura-oliveira-_-HxQdADOdQ-unsplash.jpg"
                 alt="Vestidos"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-6">
@@ -93,8 +104,11 @@ const Index = () => {
               className="relative group overflow-hidden rounded-lg aspect-[16/9] lg:aspect-square"
             >
               <img
-                src="/api/placeholder/400/400"
+                src="/crew-EMWgB-BTyh0-unsplash.jpg"
                 alt="Saias"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-6">
@@ -110,8 +124,11 @@ const Index = () => {
               className="relative group overflow-hidden rounded-lg aspect-[16/9] lg:aspect-square"
             >
               <img
-                src="/api/placeholder/400/400"
+                src="/christian-bolt-VW5VjskNXZ8-unsplash.jpg"
                 alt="Blusas"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-6">
@@ -134,7 +151,7 @@ const Index = () => {
               <p className="text-muted-foreground">Os favoritos das nossas clientes</p>
             </div>
             <Button variant="outline" asChild>
-              <Link to="/catalogo?bestseller=true">
+              <Link to="/catalogo?bestseller=true" onMouseEnter={() => import('@/pages/Catalogo')}>
                 Ver Todos
                 <ChevronRight className="ml-2 h-4 w-4" />
               </Link>
@@ -158,7 +175,7 @@ const Index = () => {
               <p className="text-muted-foreground">Acabaram de chegar</p>
             </div>
             <Button variant="outline" asChild>
-              <Link to="/catalogo?new=true">
+              <Link to="/catalogo?new=true" onMouseEnter={() => import('@/pages/Catalogo')}>
                 Ver Todos
                 <ChevronRight className="ml-2 h-4 w-4" />
               </Link>

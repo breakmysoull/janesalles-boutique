@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About */}
           <div>
-            <h3 className="font-bold text-lg mb-4 text-primary">Gospel Plus Size</h3>
+            <h3 className="font-bold text-lg mb-4 text-primary">UauFashion</h3>
             <p className="text-muted-foreground text-sm mb-4">
               Moda evangélica em tamanhos especiais. Vestindo mulheres de fé com elegância e conforto do 44 ao 60+.
             </p>
@@ -59,8 +59,18 @@ export function Footer() {
             <h3 className="font-bold text-lg mb-4">Atendimento</h3>
             <ul className="space-y-2">
               <li>
+                <Link to="/faq" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+                  Perguntas Frequentes
+                </Link>
+              </li>
+              <li>
                 <Link to="/politica-de-privacidade" className="text-muted-foreground hover:text-primary text-sm transition-colors">
                   Política de Privacidade
+                </Link>
+              </li>
+              <li>
+                <Link to="/termos-de-uso" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+                  Termos de Uso
                 </Link>
               </li>
               <li>
@@ -100,6 +110,17 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Brand Logo */}
+        <div className="mt-8 flex justify-center">
+          <div className="w-32 h-32 rounded-full overflow-hidden border border-border bg-background shadow-sm flex items-center justify-center">
+            <img
+              src="/logo/fundotransparente.png"
+              alt="UauFashion – logomarca"
+              className="w-full h-full object-contain p-2"
+            />
+          </div>
+        </div>
+
         {/* Contact Info */}
         <div className="mt-8 pt-8 border-t">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
@@ -121,7 +142,7 @@ export function Footer() {
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t text-center">
           <p className="text-sm text-muted-foreground">
-            © 2024 Gospel Plus Size. Todos os direitos reservados.
+            © 2024 Uau Fashion. Todos os direitos reservados.
           </p>
           <p className="text-xs text-muted-foreground mt-2 flex items-center justify-center gap-1">
             Feito com <Heart className="h-3 w-3 text-primary fill-primary" /> para mulheres de fé

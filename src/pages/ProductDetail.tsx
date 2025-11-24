@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -7,12 +7,15 @@ import { Heart, ShoppingBag, Truck, Shield, ChevronLeft, Plus, Minus } from 'luc
 import { getProductBySlug, getFeaturedProducts } from '@/data/products';
 import { ProductCard } from '@/components/product/ProductCard';
 import { useCart } from '@/contexts/CartContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useDocumentMeta } from '@/hooks/use-document-meta';
 
 const ProductDetail = () => {
   const { slug } = useParams();
   const { addToCart } = useCart();
+  const { user, addToWishlist, removeFromWishlist } = useAuth();
   const product = getProductBySlug(slug || '');
   const relatedProducts = getFeaturedProducts().filter(p => p.id !== product?.id).slice(0, 4);
 
@@ -20,6 +23,18 @@ const ProductDetail = () => {
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [mainImage, setMainImage] = useState(0);
+  const [isAddingToWishlist, setIsAddingToWishlist] = useState(false);
+
+  // Resetar estados quando o produto mudar
+  useEffect(() => {
+    setSelectedSize('');
+    setSelectedColor('');
+    setQuantity(1);
+    setMainImage(0);
+  }, [slug, product?.id]);
+
+  // Verificar se o produto está na wishlist
+  const isInWishlist = product ? (user?.preferences?.wishlist?.includes(product.id) || false) : false;
 
   if (!product) {
     return (
@@ -33,6 +48,14 @@ const ProductDetail = () => {
       </div>
     );
   }
+
+  // SEO dinâmico por produto
+  useDocumentMeta({
+    title: `UauFashion - ${product.name}`,
+    description: product.description ?? 'Moda gospel plus size com elegância e conforto.',
+    image: product.images?.[0] ?? '/og-image.png',
+    url: `/produto/${product.slug}`,
+  });
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -52,7 +75,44 @@ const ProductDetail = () => {
       return;
     }
 
+    // Verificar se a quantidade não excede o estoque disponível
+    if (quantity > product.stock) {
+      toast({
+        title: "Quantidade indisponível",
+        description: `Apenas ${product.stock} unidades disponíveis em estoque.`,
+        variant: "destructive",
+      });
+      return;
+    }
+
     addToCart(product, quantity, selectedSize, selectedColor);
+  };
+
+  const handleWishlistToggle = async () => {
+    if (!user) {
+      toast({
+        title: "Faça login",
+        description: "Você precisa estar logado para adicionar produtos aos favoritos.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!product) return;
+
+    setIsAddingToWishlist(true);
+    
+    try {
+      if (isInWishlist) {
+        await removeFromWishlist(product.id);
+      } else {
+        await addToWishlist(product.id);
+      }
+    } catch (error) {
+      console.error('Erro ao atualizar wishlist:', error);
+    } finally {
+      setIsAddingToWishlist(false);
+    }
   };
 
   const discount = product.originalPrice 
@@ -82,6 +142,9 @@ const ProductDetail = () => {
               <img
                 src={product.images[mainImage]}
                 alt={product.name}
+                width={800}
+                height={1067}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -99,6 +162,9 @@ const ProductDetail = () => {
                     <img
                       src={image}
                       alt={`${product.name} ${index + 1}`}
+                      width={200}
+                      height={200}
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -234,8 +300,22 @@ const ProductDetail = () => {
                 <ShoppingBag className="mr-2 h-5 w-5" />
                 Adicionar ao Carrinho
               </Button>
-              <Button variant="outline" size="icon">
-                <Heart className="h-5 w-5" />
+              <Button 
+                variant="outline" 
+                size="icon"
+                onClick={handleWishlistToggle}
+                disabled={isAddingToWishlist}
+                className={cn(
+                  "transition-colors",
+                  isInWishlist && "border-red-500 bg-red-50 hover:bg-red-100"
+                )}
+              >
+                <Heart 
+                  className={cn(
+                    "h-5 w-5 transition-colors",
+                    isInWishlist ? "fill-red-500 text-red-500" : "text-muted-foreground hover:text-red-500"
+                  )} 
+                />
               </Button>
             </div>
 

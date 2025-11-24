@@ -1,4 +1,5 @@
 import { Product, ProductCategory } from '@/types/product';
+import { getStoredProducts } from '@/lib/productStore';
 
 export const categories: ProductCategory[] = [
   { id: '1', name: 'Vestidos', slug: 'vestidos' },
@@ -16,7 +17,7 @@ export const mockProducts: Product[] = [
     description: 'Vestido midi com estampa floral delicada, perfeito para cultos e ocasiões especiais. Tecido fluido e confortável.',
     price: 189.90,
     originalPrice: 259.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/heather-ford-5gkYsrH_ebY-unsplash.jpg'],
     category: categories[0],
     sizes: [
       { size: '44', available: true },
@@ -48,7 +49,7 @@ export const mockProducts: Product[] = [
     name: 'Saia Longa Plissada Grace',
     description: 'Saia longa plissada com cintura alta, ideal para um visual elegante e modesto.',
     price: 149.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/crew-EMWgB-BTyh0-unsplash.jpg'],
     category: categories[1],
     sizes: [
       { size: '44', available: true },
@@ -81,7 +82,7 @@ export const mockProducts: Product[] = [
     description: 'Blusa social com detalhes em renda, perfeita para o trabalho ou eventos formais.',
     price: 89.90,
     originalPrice: 119.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/christian-bolt-VW5VjskNXZ8-unsplash.jpg'],
     category: categories[2],
     sizes: [
       { size: '44', available: true },
@@ -113,7 +114,7 @@ export const mockProducts: Product[] = [
     name: 'Conjunto Blazer e Calça Faith',
     description: 'Conjunto elegante de blazer estruturado e calça reta, ideal para ocasiões especiais.',
     price: 329.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/tu-tu-QZGQO3NvsLo-unsplash.jpg'],
     category: categories[3],
     sizes: [
       { size: '44', available: true },
@@ -145,7 +146,7 @@ export const mockProducts: Product[] = [
     name: 'Vestido Longo Worship',
     description: 'Vestido longo com manga 3/4 e decote discreto, perfeito para eventos religiosos.',
     price: 219.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/priscilla-du-preez-JGyRJlk3idE-unsplash.jpg'],
     category: categories[0],
     sizes: [
       { size: '44', available: true },
@@ -178,7 +179,7 @@ export const mockProducts: Product[] = [
     description: 'Calça pantalona de cintura alta com caimento perfeito e tecido que não amassa.',
     price: 169.90,
     originalPrice: 199.90,
-    images: ['/api/placeholder/400/600'],
+    images: ['/micheile-henderson-FpPcoOAk5PI-unsplash.jpg'],
     category: categories[4],
     sizes: [
       { size: '44', available: true },
@@ -208,25 +209,31 @@ export const mockProducts: Product[] = [
 ];
 
 export function getProductById(id: string): Product | undefined {
-  return mockProducts.find(product => product.id === id);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.find(product => product.id === id);
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return mockProducts.find(product => product.slug === slug);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.find(product => product.slug === slug);
 }
 
 export function getProductsByCategory(categorySlug: string): Product[] {
-  return mockProducts.filter(product => product.category.slug === categorySlug);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.filter(product => product.category.slug === categorySlug);
 }
 
 export function getFeaturedProducts(): Product[] {
-  return mockProducts.filter(product => product.featured);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.filter(product => product.featured);
 }
 
 export function getBestSellerProducts(): Product[] {
-  return mockProducts.filter(product => product.bestseller);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.filter(product => product.bestseller);
 }
 
 export function getNewProducts(): Product[] {
-  return mockProducts.filter(product => product.new);
+  const products = getStoredProducts() ?? mockProducts;
+  return products.filter(product => product.new);
 }
