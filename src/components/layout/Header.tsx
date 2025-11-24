@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Menu, Search, User, MessageCircle, Package, Heart, History } from 'lucide-react';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import * as DM from '@/components/ui/dropdown-menu';
 import { useState } from 'react';
 import { CartDropdown } from '@/components/cart/CartDropdown';
 import { SearchDropdown } from '@/components/ui/search-dropdown';
@@ -224,29 +224,29 @@ export function Header() {
             </Button>
 
             {/* Order Tracking - Desktop */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+            <DM.DropdownMenu>
+              <DM.DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="hidden lg:flex" aria-label="Abrir menu de pedidos" aria-haspopup="menu">
                   <Package className="h-5 w-5" />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem asChild>
+              </DM.DropdownMenuTrigger>
+              <DM.DropdownMenuContent align="end" className="w-48">
+                <DM.DropdownMenuItem asChild>
                   <Link to="/rastreamento" className="flex items-center gap-2">
                     <Package className="h-4 w-4" />
                     Rastrear Pedido
                   </Link>
-                </DropdownMenuItem>
+                </DM.DropdownMenuItem>
                 {isAuthenticated && (
-                  <DropdownMenuItem asChild>
+                  <DM.DropdownMenuItem asChild>
                     <Link to="/historico-pedidos" className="flex items-center gap-2">
                       <History className="h-4 w-4" />
                       Meus Pedidos
                     </Link>
-                  </DropdownMenuItem>
+                  </DM.DropdownMenuItem>
                 )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </DM.DropdownMenuContent>
+            </DM.DropdownMenu>
 
             {/* User Account */}
             <Button variant="ghost" size="icon" asChild aria-label="Abrir conta ou login">

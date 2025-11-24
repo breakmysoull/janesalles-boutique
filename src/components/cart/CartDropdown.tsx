@@ -5,11 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/contexts/CartContext';
 import { ShoppingBag, Trash2, CreditCard, Eye } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import * as DM from '@/components/ui/dropdown-menu';
 
 export function CartDropdown() {
   const { items, getItemCount, getCartTotal, removeFromCart } = useCart();
@@ -22,8 +18,8 @@ export function CartDropdown() {
   };
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
+    <DM.DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DM.DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
           size="icon"
@@ -40,9 +36,9 @@ export function CartDropdown() {
             </Badge>
           )}
         </Button>
-      </DropdownMenuTrigger>
+      </DM.DropdownMenuTrigger>
       
-      <DropdownMenuContent
+      <DM.DropdownMenuContent
         align="end"
         className="w-80 p-0"
         id="cart-dropdown"
@@ -149,7 +145,7 @@ export function CartDropdown() {
             </>
           )}
         </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DM.DropdownMenuContent>
+    </DM.DropdownMenu>
   );
 }
